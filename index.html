@@ -267,7 +267,23 @@ function reply(text) {
   }
 }
 
-function sendMessage() {
+  function sendMessage() {
+  const input = document.getElementById("userInput");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  document.getElementById("response").innerHTML =
+    "<strong>SEÑOR:</strong><br>" +
+    text.replace(/[<>&"]/g, "");
+
+  input.value = "";
+
+  const answer = window.GENIO.responder(text);
+
+  document.getElementById("response").innerHTML +=
+    "<br><br><strong>GENIO:</strong><br>" + answer;
+  }7u
   const input = document.getElementById("userInput");
   const text = input.value.trim();
 
