@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="GENIO 2.0 - Tu asistente personal">
+
+<title>GENIO 2.0</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #050914;
+  color: #e8f7ff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #12304a;
+}
+
+.logo {
+  color: #00dfff;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.status {
+  color: #39e6a5;
+  font-size: 12px;
+}
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 25px 20px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 27px;
+  margin-top: 25px;
+}
+
+.subtitle {
+  color: #8299b2;
+  font-size: 14px;
+}
+
+.orb {
+  width: 205px;
+  height: 205px;
+  margin: 45px auto 30px;
+  border-radius: 50%;
+  border: 2px solid #00cfff;
+  box-shadow: 0 0 25px #007bff66,
+              inset 0 0 30px #007bff44;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: pulse 3s infinite;
+}
+
+.orb::before {
+  content: "";
+  position: absolute;
+  width: 165px;
+  height: 165px;
+  border: 1px dashed #00dfff;
+  border-radius: 50%;
+  animation: rotate 12s linear infinite;
+}
+
+.orb span {
+  color: #00dfff;
+  font-size: 29px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-shadow: 0 0 15px #00dfff;
+}
+
+@keyframes pulse {
+  50% { box-shadow: 0 0 45px #008cff99,
+                       inset 0 0 40px #007bff66; }
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+.message {
+  background: #0b192a;
+  border: 1px solid #153c59;
+  border-radius: 15px;
+  padding: 18px;
+  text-align: left;
+  line-height: 1.6;
+  margin: 25px 0;
+}
+
+.message strong {
+  color: #00dfff;
+}
+
+.input-area {
+  display: flex;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  background: #0b192a;
+  border: 1px solid #174565;
+  border-radius: 12px;
+  padding: 14px;
+  color: white;
+  font-size: 15px;
+}
+
+button {
+  background: #073b61;
+  border: 1px solid #00cfff;
+  color: #00dfff;
+  border-radius: 12px;
+  padding: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.mic {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  font-size: 25px;
+  margin: 15px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.card {
+  background: #0b192a;
+  border: 1px solid #153c59;
+  border-radius: 13px;
+  padding: 17px 10px;
+  color: #d7edff;
+}
+
+.card span {
+  display: block;
+  color: #00dfff;
+  font-size: 23px;
+  margin-bottom: 9px;
+}
+
+footer {
+  color: #627b94;
+  font-size: 11px;
+  margin: 35px 0 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">GENIO</div>
+  <div class="status">● SISTEMA EN LÍNEA</div>
+</header>
+
+<main>
+
+  <h1 id="greeting">Buenos días, señor</h1>
+  <p class="subtitle">Su asistente personal está preparado.</p>
+
+  <div class="orb">
+    <span>GENIO</span>
+  </div>
+
+  <div class="message" id="response">
+    <strong>GENIO:</strong><br>
+    A su servicio, señor.
+    ¿En qué puedo ayudarle hoy?
+  </div>
+
+  <button class="mic" onclick="listen()" title="Hablar">🎙</button>
+
+  <p class="subtitle" id="voiceStatus">
+    Pulse el micrófono para hablar.
+  </p>
+
+  <div class="input-area">
+    <input id="userInput"
+      type="text"
+      placeholder="Escriba una orden, señor..."
+      onkeydown="if(event.key==='Enter') sendMessage()">
+
+    <button onclick="sendMessage()">Enviar</button>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <span>📅</span>
+      Agenda
+    </div>
+
+    <div class="card">
+      <span>🔔</span>
+      Notificaciones
+    </div>
+
+    <div class="card">
+      <span>🌤️</span>
+      Tiempo
+    </div>
+
+    <div class="card">
+      <span>📱</span>
+      Aplicaciones
+    </div>
+  </div>
+
+  <footer>
+    GENIO 2.0 · ASISTENTE PERSONAL
+  </footer>
+
+</main>
+
+<script>
+const hour = new Date().getHours();
+
+document.getElementById("greeting").textContent =
+  hour < 12 ? "Buenos días, señor" :
+  hour < 20 ? "Buenas tardes, señor" :
+  "Buenas noches, señor";
+
+function reply(text) {
+  document.getElementById("response").innerHTML =
+    "<strong>GENIO:</strong><br>" + text;
+
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+    const voice = new SpeechSynthesisUtterance(text);
+    voice.lang = "es-ES";
+    voice.rate = 0.95;
+    speechSynthesis.speak(voice);
+  }
+}
+
+function sendMessage() {
+  const input = document.getElementById("userInput");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  document.getElementById("response").innerHTML =
+    "<strong>SEÑOR:</strong><br>" +
+    text.replace(/[<>&"]/g, "");
+
+  input.value = "";
+
+  reply("He recibido su mensaje, señor. Mi inteligencia artificial todavía está pendiente de conectar.");
+}
+
+function listen() {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    document.getElementById("voiceStatus").textContent =
+      "Su navegador no permite el reconocimiento de voz.";
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "es-ES";
+  recognition.interimResults = false;
+
+  document.getElementById("voiceStatus").textContent =
+    "Le escucho, señor...";
+
+  recognition.onresult = function(event) {
+    document.getElementById("userInput").value =
+      event.results[0][0].transcript;
+    sendMessage();
+  };
+
+  recognition.onerror = function() {
+    document.getElementById("voiceStatus").textContent =
+      "No he podido escucharle. Inténtelo de nuevo.";
+  };
+
+  recognition.onend = function() {
+    document.getElementById("voiceStatus").textContent =
+      "Pulse el micrófono para hablar.";
+  };
+
+  recognition.start();
+}
+</script>
+
+</body>
+</html>
