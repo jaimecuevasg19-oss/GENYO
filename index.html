@@ -300,6 +300,8 @@ function listen() {
   const recognition = new SpeechRecognition();
   recognition.lang = "es-ES";
   recognition.interimResults = false;
+  recognition.continuous = false;
+recognition.maxAlternatives = 1;k
 
   document.getElementById("voiceStatus").textContent =
     "Le escucho, señor...";
