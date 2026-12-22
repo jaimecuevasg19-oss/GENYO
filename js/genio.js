@@ -3,7 +3,13 @@ const GENIO = {
   nombre: "GENIO",
 
   responder(mensaje) {
-    const texto = mensaje.toLowerCase().trim();
+    const texto = mensaje
+  .toLowerCase()
+  .trim()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .replace(/[¿?¡!,.;:]/g, "")
+  .replace(/\bq\b/g, "que");
 
     if (texto.includes("hola") || texto.includes("buenas")) {
       return "A su servicio, señor. ¿Qué necesita?";
